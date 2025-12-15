@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр: Повелительное наклонение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, 
+                #FFFF00 0%, 
+                #00FF00 25%, 
+                #00FFFF 50%, 
+                #0000FF 75%, 
+                #4B0082 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 15px;
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+
+        .content-wrapper {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        /* Экран ввода пароля */
+        .password-screen {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .password-screen h1 {
+            color: #1F4788;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .password-screen p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .password-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #1EB53A;
+            box-shadow: 0 0 0 3px rgba(30, 181, 58, 0.1);
+        }
+
+        .password-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1EB53A 0%, #1F4788 100%);
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .password-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 181, 58, 0.3);
+        }
+
+        .password-error {
+            color: #CE1126;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Основной контент */
+        #mainContent {
+            display: none;
+        }
+
+        h1 {
+            color: #1F4788;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .author {
+            text-align: center;
+            color: #1EB53A;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-size: 1em;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1F4788;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .verb-translation {
+            color: #1EB53A;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-left: 5px;
+        }
+
+        .verb-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .verb-part {
+            text-align: center;
+        }
+
+        .verb-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .verb-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1F4788;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #1EB53A;
+            box-shadow: 0 0 0 3px rgba(30, 181, 58, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1EB53A 0%, #1F4788 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 181, 58, 0.3);
+        }
+
+        .btn-success {
+            background: #1EB53A;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .btn-next {
+            background: #1F4788;
+            color: white;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #1EB53A;
+            color: #155724;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #CE1126;
+            color: #721c24;
+            display: block;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1EB53A 0%, #1F4788 100%);
+            transition: width 0.5s ease;
+        }
+
+        .final-screen {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .final-title {
+            font-size: 2.5em;
+            color: #1F4788;
+            margin-bottom: 20px;
+        }
+
+        .final-stats {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .final-stat {
+            margin: 15px 0;
+            font-size: 1.3em;
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 8px;
+            }
+
+            .content-wrapper {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .verb-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Экран ввода пароля -->
+            <div class="password-screen" id="passwordScreen">
+                <h1>🔒 Доступ к тренажёру</h1>
+                <p>Введите код доступа для начала работы</p>
+                <input 
+                    type="password" 
+                    class="password-input" 
+                    id="passwordInput" 
+                    placeholder="Введите код..."
+                    autocomplete="off"
+                >
+                <br>
+                <button class="password-btn" onclick="checkPassword()">Войти</button>
+                <div class="password-error" id="passwordError">❌ Неверный код доступа!</div>
+            </div>
+
+            <!-- Основной контент тренажёра -->
+            <div id="mainContent">
+                <h1>🎯 Тренажёр по грамматике</h1>
+                <div class="subtitle">Повелительное наклонение глаголов • 9 класс</div>
+                <div class="author">👨‍🏫 Автор: Бахтияр Хамидов, Школа №33, Гулистанский район</div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="currentQuestion">1</div>
+                        <div class="stat-label">Вопрос</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-label">Правильно</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="incorrectCount">0</div>
+                        <div class="stat-label">Ошибок</div>
+                    </div>
+                </div>
+
+                <div id="quizContent">
+                    <div class="question-card">
+                        <div class="question-text" id="questionText"></div>
+                        
+                        <div class="verb-info">
+                            <div class="verb-part">
+                                <div class="verb-label">Инфинитив</div>
+                                <div class="verb-value" id="infinitive"></div>
+                            </div>
+                            <div class="verb-part">
+                                <div class="verb-label">3-е лицо мн.ч.</div>
+                                <div class="verb-value" id="thirdPerson"></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                id="answerInput" 
+                                placeholder="Введите форму повелительного наклонения..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <button class="btn btn-primary" id="checkBtn">Проверить</button>
+
+                        <div class="feedback" id="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="final-screen" id="finalScreen">
+                    <div class="emoji">🎉</div>
+                    <div class="final-title">Поздравляем!</div>
+                    <div class="final-stats">
+                        <div class="final-stat">Всего вопросов: <strong id="totalQuestions">0</strong></div>
+                        <div class="final-stat">Правильных ответов: <strong id="finalCorrect">0</strong></div>
+                        <div class="final-stat">Процент успеха: <strong id="successRate">0%</strong></div>
+                    </div>
+                    <button class="btn btn-success" onclick="location.reload()">Начать заново</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Пароль для доступа: RKI2025
+        const correctPassword = "RKI2025";
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput');
+            const error = document.getElementById('passwordError');
+            
+            if (input.value === correctPassword) {
+                document.getElementById('passwordScreen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                loadQuestion();
+            } else {
+                error.style.display = 'block';
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        const questions = [
+            {
+                infinitive: "читать",
+                uzbek: "o'qimoq",
+                thirdPerson: "читают",
+                correct: ["читай", "читайте"],
+                explanation: "читать → читают → читай (основа + -й)"
+            },
+            {
+                infinitive: "писать",
+                uzbek: "yozmoq",
+                thirdPerson: "пишут",
+                correct: ["пиши", "пишите"],
+                explanation: "писать → пишут → пиши (чередование с→ш, основа + -и)"
+            },
+            {
+                infinitive: "говорить",
+                uzbek: "gapirmoq",
+                thirdPerson: "говорят",
+                correct: ["говори", "говорите"],
+                explanation: "говорить → говорят → говори (основа + -и)"
+            },
+            {
+                infinitive: "смотреть",
+                uzbek: "qaramoq",
+                thirdPerson: "смотрят",
+                correct: ["смотри", "смотрите"],
+                explanation: "смотреть → смотрят → смотри (основа + -и)"
+            },
+            {
+                infinitive: "думать",
+                uzbek: "o'ylamoq",
+                thirdPerson: "думают",
+                correct: ["думай", "думайте"],
+                explanation: "думать → думают → думай (основа + -й)"
+            },
+            {
+                infinitive: "искать",
+                uzbek: "qidirmoq",
+                thirdPerson: "ищут",
+                correct: ["ищи", "ищите"],
+                explanation: "искать → ищут → ищи (чередование ск→щ, основа + -и)"
+            },
+            {
+                infinitive: "сказать",
+                uzbek: "aytmoq",
+                thirdPerson: "скажут",
+                correct: ["скажи", "скажите"],
+                explanation: "сказать → скажут → скажи (чередование з→ж, основа + -и)"
+            },
+            {
+                infinitive: "бросать",
+                uzbek: "tashlamoq",
+                thirdPerson: "бросают",
+                correct: ["бросай", "бросайте"],
+                explanation: "бросать → бросают → бросай (основа + -й)"
+            },
+            {
+                infinitive: "мазать",
+                uzbek: "surtmoq",
+                thirdPerson: "мажут",
+                correct: ["мажь", "мажьте"],
+                explanation: "мазать → мажут → мажь (основа + Ø)"
+            },
+            {
+                infinitive: "слезть",
+                uzbek: "tushmoq",
+                thirdPerson: "слезут",
+                correct: ["слезь", "слезьте"],
+                explanation: "слезть → слезут → слезь (основа + Ø)"
+            },
+            {
+                infinitive: "рисовать",
+                uzbek: "chizmoq",
+                thirdPerson: "рисуют",
+                correct: ["рисуй", "рисуйте"],
+                explanation: "рисовать → рисуют → рисуй (основа + -й)"
+            },
+            {
+                infinitive: "учиться",
+                uzbek: "o'rganmoq",
+                thirdPerson: "учатся",
+                correct: ["учись", "учитесь"],
+                explanation: "учиться → учатся → учись (основа + -ь)"
+            },
+            {
+                infinitive: "развивать",
+                uzbek: "rivojlantirmoq",
+                thirdPerson: "развивают",
+                correct: ["развивай", "развивайте"],
+                explanation: "развивать → развивают → развивай (основа + -й)"
+            },
+            {
+                infinitive: "находить",
+                uzbek: "topmoq",
+                thirdPerson: "находят",
+                correct: ["находи", "находите"],
+                explanation: "находить → находят → находи (основа + -и)"
+            },
+            {
+                infinitive: "помогать",
+                uzbek: "yordam bermoq",
+                thirdPerson: "помогают",
+                correct: ["помогай", "помогайте"],
+                explanation: "помогать → помогают → помогай (основа + -й)"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+
+        const questionText = document.getElementById('questionText');
+        const infinitive = document.getElementById('infinitive');
+        const thirdPerson = document.getElementById('thirdPerson');
+        const answerInput = document.getElementById('answerInput');
+        const checkBtn = document.getElementById('checkBtn');
+        const feedback = document.getElementById('feedback');
+        const currentQuestionEl = document.getElementById('currentQuestion');
+        const correctCountEl = document.getElementById('correctCount');
+        const incorrectCountEl = document.getElementById('incorrectCount');
+        const progressFill = document.getElementById('progressFill');
+        const quizContent = document.getElementById('quizContent');
+        const finalScreen = document.getElementById('finalScreen');
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            questionText.innerHTML = `Образуйте форму повелительного наклонения от глагола "<strong>${question.infinitive}</strong>" <span class="verb-translation">(${question.uzbek})</span>:`;
+            infinitive.innerHTML = `${question.infinitive} <span class="verb-translation">(${question.uzbek})</span>`;
+            thirdPerson.textContent = question.thirdPerson;
+            answerInput.value = '';
+            feedback.style.display = 'none';
+            feedback.className = 'feedback';
+            checkBtn.style.display = 'block';
+            checkBtn.textContent = 'Проверить';
+            checkBtn.className = 'btn btn-primary';
+            answerInput.disabled = false;
+            answerInput.focus();
+            
+            currentQuestionEl.textContent = currentQuestionIndex + 1;
+            updateProgress();
+        }
+
+        function checkAnswer() {
+            const userAnswer = answerInput.value.trim().toLowerCase();
+            const question = questions[currentQuestionIndex];
+            
+            if (!userAnswer) {
+                alert('Пожалуйста, введите ответ!');
+                return;
+            }
+            
+            const isCorrect = question.correct.some(ans => ans.toLowerCase() === userAnswer);
+            
+            answerInput.disabled = true;
+            
+            if (isCorrect) {
+                correctAnswers++;
+                correctCountEl.textContent = correctAnswers;
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <div class="feedback-title">✅ Правильно!</div>
+                    <div class="explanation">${question.explanation}</div>
+                `;
+            } else {
+                incorrectAnswers++;
+                incorrectCountEl.textContent = incorrectAnswers;
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <div class="feedback-title">❌ Неправильно</div>
+                    <div>Правильный ответ: <strong>${question.correct.join(' / ')}</strong></div>
+                    <div class="explanation">${question.explanation}</div>
+                `;
+            }
+            
+            feedback.style.display = 'block';
+            checkBtn.textContent = 'Следующий вопрос →';
+            checkBtn.className = 'btn btn-next';
+            checkBtn.onclick = nextQuestion;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= questions.length) {
+                showFinalScreen();
+            } else {
+                checkBtn.onclick = checkAnswer;
+                loadQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        function showFinalScreen() {
+            quizContent.style.display = 'none';
+            finalScreen.style.display = 'block';
+            
+            document.getElementById('totalQuestions').textContent = questions.length;
+            document.getElementById('finalCorrect').textContent = correctAnswers;
+            
+            const successRate = Math.round((correctAnswers / questions.length) * 100);
+            document.getElementById('successRate').textContent = successRate + '%';
+            
+            const emoji = document.querySelector('.emoji');
+            if (successRate >= 90) {
+                emoji.textContent = '🏆';
+            } else if (successRate >= 70) {
+                emoji.textContent = '🎉';
+            } else if (successRate >= 50) {
+                emoji.textContent = '👍';
+            } else {
+                emoji.textContent = '📚';
+            }
+        }
+
+        checkBtn.onclick = checkAnswer;
+        
+        answerInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (checkBtn.textContent === 'Проверить') {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
